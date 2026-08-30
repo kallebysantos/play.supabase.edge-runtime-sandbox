@@ -1,10 +1,26 @@
 {
-  "imports": {
-    "@supabase/server": "jsr:@supabase/server@^1",
-    "@anthropic-ai/claude-agent-sdk": "npm:@anthropic-ai/claude-agent-sdk@^0.3.251"
-  },
+  "nodeModulesDir": "auto",
   "tasks": {
     "start": "deno serve -A ./main/index.ts",
     "dev": "deno serve -A --watch ./main/index.ts"
+  },
+  "compilerOptions": {
+    "lib": [
+      "deno.window"
+    ],
+    "strict": true,
+    "types": [
+      "./types/global.d.ts"
+    ]
+  },
+  "fmt": {
+    "lineWidth": 100,
+    "indentWidth": 2,
+    "semiColons": false,
+    "singleQuote": true
+  },
+  "imports": {
+    "@supabase/server": "jsr:@supabase/server@^1",
+    "@anthropic-ai/claude-agent-sdk": "npm:@anthropic-ai/claude-agent-sdk@^0.3.251"
   }
 }
