@@ -1,0 +1,10 @@
+{
+  "imports": {
+    "@supabase/server": "jsr:@supabase/server@^1",
+    "@anthropic-ai/claude-agent-sdk": "npm:@anthropic-ai/claude-agent-sdk@^0.3.251"
+  },
+  "tasks": {
+    "start": "deno serve -A ./main/index.ts",
+    "dev": "deno serve -A --watch ./main/index.ts"
+  }
+}
