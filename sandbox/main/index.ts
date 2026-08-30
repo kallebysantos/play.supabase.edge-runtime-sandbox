@@ -25,9 +25,13 @@ export default {
     }
 
     if (action === '/create') {
-      return Response.json({ hello: 'world' })
+      const worker = await EdgeRuntime.userWorkers.create({
+        servicePath: '/sandbox/main/worker',
+      })
+      const res = await worker.fetch(req)
+      return res
     }
 
     return Response.json({ hello: ctx.userClaims?.email })
   }),
-}
+} satisfies Deno.ServeDefaultExport
